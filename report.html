@@ -47,7 +47,9 @@ h2{font-size:clamp(22px,5.2vw,28px);line-height:1.3;letter-spacing:-.02em;margin
 .err{color:var(--coral);font-size:14px;margin-top:10px;font-weight:600}
 .keyf{display:flex;gap:6px}
 .keyf .sel{width:9em}
-.csvl{cursor:pointer;font-size:13px;color:var(--mute);text-decoration:underline}
+.lock{max-width:420px;margin:0 auto;padding:clamp(60px,18vh,160px) 16px 40px}
+.lock h1{margin:6px 0 6px}
+.lock .keyf .sel{flex:1;width:auto}
 .tosurvey.upl{border:0;font:inherit;font-weight:700;cursor:pointer;background:var(--blue);color:var(--onb);padding:10px 16px;border-radius:12px;text-decoration:none}
 </style><style>
 .badge{border-radius:22px;padding:22px 20px;background:var(--blue);color:var(--onb);position:relative;overflow:hidden;margin:6px 0 18px}
@@ -254,7 +256,7 @@ const f1=x=>x?x.toFixed(1):"–";
 const bars=(rows,max,lab)=>rows.map(([k,v])=>`<div class="brow"><span>${esc(k)}</span><span class="track"><i style="width:${max?v/max*100:0}%"></i></span><span class="num">${lab(v)}</span></div>`).join("");
 function head(){const n=recs().length,ps=people(),byN={};recs().forEach(r=>byN[r.target]=(byN[r.target]||0)+1);
  return `<div class="rhead"><div><div class="kicker">HR 전용</div><h1 style="margin:0">피어리뷰 리포트</h1></div>
- <div class="rtools">${R.live?`<button class="tosurvey upl" data-refresh>새로고침</button>`:`<form class="keyf" data-keyf><input id="pkey" class="sel" type="password" placeholder="HR 암호" aria-label="HR 암호" autocomplete="off"><button class="tosurvey upl">불러오기</button></form>`}<label class="tosurvey csvl">CSV<input type="file" id="csv" accept=".csv,text/csv" hidden></label><select id="pick" class="sel" aria-label="팀원 선택"><option value="">전체 현황</option>${TEAMS.concat(R.sample?[{n:"샘플팀",m:Object.keys(ps).map(x=>[x])}]:[]).map(t=>`<optgroup label="${esc(t.n)}">${t.m.map(([m])=>`<option value="${esc(m)}" ${R.sel===m?"selected":""}>${esc(m)} (${byN[m]||0})</option>`).join("")}</optgroup>`).join("")}</select></div></div>
+ <div class="rtools"><button class="tosurvey upl" data-refresh>새로고침</button><select id="pick" class="sel" aria-label="팀원 선택"><option value="">전체 현황</option>${TEAMS.concat(R.sample?[{n:"샘플팀",m:Object.keys(ps).map(x=>[x])}]:[]).map(t=>`<optgroup label="${esc(t.n)}">${t.m.map(([m])=>`<option value="${esc(m)}" ${R.sel===m?"selected":""}>${esc(m)} (${byN[m]||0})</option>`).join("")}</optgroup>`).join("")}</select></div></div>
  ${R.sample?`<p class="banner">${R.keyErr?esc(R.keyErr):"지금은 <b>샘플 데이터</b>예요. 오른쪽 위에 <b>HR 암호</b>를 넣으면 구글 시트에 쌓인 응답을 바로 불러와요."}</p>`:`<p class="banner">${R.live?"실시간 · ":""}응답 ${n}건 · 평가받은 팀원 ${Object.keys(byN).length}명${R.at?" · "+esc(R.at)+" 기준":""}</p>`}`}
 function overview(){const byN={};recs().forEach(r=>byN[r.target]=(byN[r.target]||0)+1);const ps=people();
  const groups=R.sample?[{n:"샘플팀",m:Object.keys(ps).map(x=>[x])}]:TEAMS;const notes=recs().map(r=>(r.hrNote||"").trim()).filter(Boolean);
@@ -275,7 +277,9 @@ function radar(cv,c){const cx=180,cy=170,R=118,A=[-90,30,150].map(d=>d*Math.PI/1
  return `<svg viewBox="0 0 360 340" role="img" aria-label="핵심가치 삼각 그래프"><circle cx="${cx}" cy="${cy}" r="${R+8}" fill="var(--chip)"/>${[1,2,3,4,5].map(l=>`<polygon points="${poly(R*l/5)}" fill="none" stroke="var(--line)" stroke-width="${l===5?2:1.2}"/>`).join("")}${[0,1,2].map(i=>`<line x1="${cx}" y1="${cy}" x2="${P(i,R)[0]}" y2="${P(i,R)[1]}" stroke="var(--line)" stroke-width="1.2"/>`).join("")}
  <polygon points="${pts.map(p=>p.join(",")).join(" ")}" fill="${c}" fill-opacity=".38" stroke="${c}" stroke-width="3" stroke-linejoin="round"/>${pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="6" fill="${c}" stroke="var(--bg)" stroke-width="2"/>`).join("")}
  ${[[180,26,0],[276,330,1],[84,330,2]].map(([x,y,i])=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="14" font-weight="600" fill="var(--ink)">${CV[i][0]} <tspan font-weight="800" fill="${c}">${f1(cv[i])}</tspan></text>`).join("")}</svg>`}
-function draw(){rep.innerHTML=`<div class="rep">${head()}${R.st==="loading"?`<p class="hint">응답 불러오는 중…</p>`:R.st==="denied"?`<p class="err">응답을 볼 권한이 없어요. 이 페이지 편집 권한이 있는 HR팀만 볼 수 있어요.</p>`:R.sel?report(R.sel):overview()}</div>`;window.scrollTo(0,0)}
+function lock(){return `<div class="lock"><div class="kicker">26-2 YOURSSU PEER-REVIEW · HR 전용</div><h1>피어리뷰 리포트</h1><p class="hint">HR 암호를 입력하면 들어갈 수 있어요.</p>
+ <form class="keyf" data-keyf><input id="pkey" class="sel" type="password" placeholder="HR 암호" aria-label="HR 암호" autocomplete="off" ${R.st==="loading"?"disabled":""}><button class="tosurvey upl" ${R.st==="loading"?"disabled":""}>${R.st==="loading"?"확인 중…":"들어가기"}</button></form>${R.keyErr?`<p class="err">${esc(R.keyErr)}</p>`:""}</div>`}
+function draw(){if(!R.live){rep.innerHTML=lock();const k=document.getElementById("pkey");if(k&&R.st!=="loading")k.focus();return}rep.innerHTML=`<div class="rep">${head()}${R.st==="loading"?`<p class="hint">응답 불러오는 중…</p>`:R.st==="denied"?`<p class="err">응답을 볼 권한이 없어요. 이 페이지 편집 권한이 있는 HR팀만 볼 수 있어요.</p>`:R.sel?report(R.sel):overview()}</div>`;window.scrollTo(0,0)}
 rep.addEventListener("click",e=>{const m=e.target.closest("[data-m]");if(m){R.sel=m.dataset.m;draw()}if(e.target.closest("[data-back]")){R.sel=null;draw()}});
 rep.addEventListener("change",e=>{if(e.target.id==="pick"){R.sel=e.target.value||null;draw()}});
 function parseCSV(t){const rows=[];let r=[],f="",q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}else if(c==='"')q=true;else if(c===","){r.push(f);f=""}else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;r.push(f);rows.push(r);r=[];f=""}else f+=c}if(f||r.length){r.push(f);rows.push(r)}return rows.filter(x=>x.some(v=>v.trim()))}
@@ -286,14 +290,13 @@ const getKey=()=>{try{return localStorage.getItem("pr_key")||""}catch(e){return"
 function mapRows(h,rows){h=h.map(x=>String(x).trim());const ix=k=>h.indexOf(k);return rows.map(c=>({team:c[ix("team")]||"",target:c[ix("target")]||"",keywords:(c[ix("keywords")]||"").split("|").filter(Boolean),skills:(c[ix("skills")]||"").split("|").filter(Boolean),scores:Q.map((_,i)=>+c[ix("s"+(i+1))]||0),continue:c[ix("continue")]||"",improve:c[ix("improve")]||"",message:c[ix("message")]||"",hrNote:c[ix("hrNote")]||""})).filter(r=>r.target)}
 async function loadLive(key){if(!key)return;R.st="loading";R.keyErr="";draw();
  try{const j=await (await fetch(ENDPOINT+"?key="+encodeURIComponent(key))).json();if(!j.ok)throw new Error(j.error||"x");
-  R.recs=mapRows(j.head||[],j.rows||[]);R.sample=!R.recs.length;R.live=true;const d=new Date();R.at=String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");try{localStorage.setItem("pr_key",key)}catch(e){}}
- catch(e){R.live=false;R.sample=true;R.recs=[];R.keyErr=String(e.message)==="key"?"암호가 맞지 않아요. 다시 확인해주세요.":"응답을 불러오지 못했어요. 잠시 뒤 다시 해주세요.";try{localStorage.removeItem("pr_key")}catch(x){}}
+  R.recs=mapRows(j.head||[],j.rows||[]);R.sample=false;R.live=true;const d=new Date();R.at=String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0");try{localStorage.setItem("pr_key",key)}catch(e){}}
+ catch(e){R.live=false;R.sample=false;R.recs=[];R.keyErr=String(e.message)==="key"?"암호가 맞지 않아요. 다시 확인해주세요.":"응답을 불러오지 못했어요. 잠시 뒤 다시 해주세요.";try{localStorage.removeItem("pr_key")}catch(x){}}
  R.st="ok";draw()}
 rep.addEventListener("submit",e=>{if(!e.target.closest("[data-keyf]"))return;e.preventDefault();loadLive(document.getElementById("pkey").value.trim())});
 rep.addEventListener("click",e=>{if(e.target.closest("[data-refresh]"))loadLive(getKey())});
 function warn(m){const p=document.createElement("p");p.className="err";p.textContent=m;rep.querySelector(".rhead").after(p)}
-rep.addEventListener("change",e=>{if(e.target.id!=="csv"||!e.target.files[0])return;const fr=new FileReader();fr.onload=()=>{let out=[];try{out=fromCSV(String(fr.result))}catch(err){}if(!out.length)return warn("CSV를 읽지 못했어요. 시트에서 CSV로 다시 받아서 올려주세요.");R.recs=out;R.sample=false;R.live=false;R.at="";R.sel=null;R.st="ok";draw()};fr.readAsText(e.target.files[0],"utf-8")});
-R.sample=true;R.st="ok";draw();
+R.sample=false;R.st="ok";draw();
 loadLive(getKey());
 }
 </script>
