@@ -173,24 +173,21 @@ h2{font-size:clamp(22px,5.2vw,24px);font-weight:600;line-height:1.4;letter-spaci
 body{line-height:1.7}
 .top{padding:18px 0 14px}
 main{padding:32px 0 48px}
-.tag{margin-bottom:16px}
-h1{margin:0 0 14px;line-height:1.35}
-h2{margin:0 0 12px;line-height:1.45}
+.tag{margin-bottom:20px}
+h1{margin:0 0 4px}
+h2{margin:0 0 4px}
+.who{margin:0 0 2px}
+.hint{margin:0 0 24px}
+.sample{margin:-8px 0 24px}
+.ex{margin-top:6px}
 .sub{margin:0 0 32px}
-.hint{margin:0 0 20px;line-height:1.6}
-.rules{gap:12px}
 .rules li{padding:16px 20px;line-height:1.6}
-.tcard{margin:8px 0 28px;padding:24px 16px 24px 26px}
-.sample{margin:-12px 0 24px}
 .chips{gap:10px}
 .list{gap:12px}
 .lbl{margin:28px 0 12px}
 .add{margin-top:20px}
-.who{margin:0 0 8px}
 .scale{margin:56px 0 14px}
-.sbi{margin:0 0 16px}
-.ex{margin-top:16px}
-.check{margin-top:16px}
+.sbi{margin:0 0 24px}
 .err{margin-top:14px}
 .foot{padding:16px 0 calc(18px + env(safe-area-inset-bottom,0px))}
 .rhead{padding:28px 0 18px}
@@ -237,6 +234,7 @@ const Q=[
  ["Mutual Growth","피드백을 방어적으로 받지 않고 성장 기회로 써요"],
  ["Mutual Growth","소통이 잘 되고, 같이 일하면 시너지가 나요"]
 ];
+function topic(n){let ko="";TEAMS.forEach(t=>t.m.forEach(m=>{if(m[0]===n)ko=m[1]}));const c=(ko||n).charCodeAt((ko||n).length-1);return c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28?"은":"는"}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const titleOf=(k,s)=>{if(!k||!s)return"";if(SPECIAL[k+"|"+s])return SPECIAL[k+"|"+s];const f=SK.find(x=>x[0]===s);return f?f[1]+" "+k+" "+f[2]:"✨ "+k+" "+s+" 장인"};
@@ -320,7 +318,7 @@ function view(){const s=cur();
  if(s==="kw")return chipStep(S.kw,KW,S.ckw,"성격 키워드","어떤 사람인지 떠올려보세요.","찾는 키워드가 없으면 직접 입력",true);
  if(s==="sk")return chipStep(S.sk,SK.map(x=>x[0]),S.csk,"특화업무","이 팀원이 특히 잘하는 일은?","",false);
  if(s[0]==="q"){const i=+s.slice(1),v=S.sc[i];
-  return `<span class="tag">${Q[i][0]} · ${i+1}/12</span><p class="who">${esc(S.target)} 떠올려보기</p><h2>${Q[i][1]}</h2>
+  return `<span class="tag">${Q[i][0]} · ${i+1}/12</span><h2>${esc(S.target)}${topic(S.target)} ${Q[i][1]}</h2>
   <div class="scale" role="radiogroup" aria-label="동의 정도">${[1,2,3,4,5].map(n=>`<button class="dot d${n}${v===n?" on":""}" data-a="score" data-v="${n}" role="radio" aria-checked="${v===n}" aria-label="${["좀 아쉬워요","살짝 아쉬워요","보통이에요","그런 편이에요","완전 그래요"][n-1]}"></button>`).join("")}</div>
   <div class="ends"><span>좀 아쉬워요</span><span>완전 그래요</span></div>`}
  if(s==="cont")return `<span class="tag">CONTINUE</span><h2>앞으로도 계속 했으면 하는 ${esc(S.target)}의 행동이나 강점은?</h2>
