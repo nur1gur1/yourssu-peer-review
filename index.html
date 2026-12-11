@@ -96,11 +96,11 @@ h2{font-size:clamp(22px,5.2vw,24px);font-weight:600;line-height:1.4;letter-spaci
 .dot{border-radius:50%;border:2.5px solid;background:transparent;flex:none;transition:background .15s,transform .15s}
 .dot:hover{transform:scale(1.06)}
 .d1,.d5{width:58px;height:58px}.d2,.d4{width:46px;height:46px}.d3{width:36px;height:36px}
-.d1{--d:#a0a6b4}.d2{--d:#c9cdd6}.d3{--d:#d9d4ff}.d4{--d:#a99fff}.d5{--d:#6b5cff}
+.d1{--d:#6e7687}.d2{--d:#999cb1}.d3{--d:#c4c2dc}.d4{--d:#988fee}.d5{--d:#6b5cff}
 .dot{border-color:var(--d)}
 .dot.on{background:var(--d)}
 .ends{display:flex;justify-content:space-between;font-size:14px;font-weight:700}
-.ends span:first-child{color:#a0a6b4}.ends span:last-child{color:#6b5cff}
+.ends span:first-child{color:#6e7687}.ends span:last-child{color:#6b5cff}
 .who{font-size:16px;color:var(--mute);font-weight:600;margin:0 0 4px}
 .area{width:100%;min-height:200px;border:1.5px solid var(--lav);border-radius:16px;padding:14px 16px;font-size:16px;line-height:1.6;resize:vertical;background:var(--bg)}
 .area:focus{border-color:var(--blue);outline:0}
@@ -167,6 +167,45 @@ h2{font-size:clamp(22px,5.2vw,24px);font-weight:600;line-height:1.4;letter-spaci
 .cvbars{display:grid;gap:18px}
 .cvbars h4{display:flex;justify-content:space-between;gap:8px}
 @media(max-width:720px){.cvwrap{grid-template-columns:1fr}.radar{max-width:360px;margin:auto;width:100%}}
+</style>
+<style>
+/* 여유 간격: yourssu.com 참고 */
+body{line-height:1.7}
+.top{padding:18px 0 14px}
+main{padding:32px 0 48px}
+.tag{margin-bottom:16px}
+h1{margin:0 0 14px;line-height:1.35}
+h2{margin:0 0 12px;line-height:1.45}
+.sub{margin:0 0 32px}
+.hint{margin:0 0 20px;line-height:1.6}
+.rules{gap:12px}
+.rules li{padding:16px 20px;line-height:1.6}
+.tcard{margin:8px 0 28px;padding:24px 16px 24px 26px}
+.sample{margin:-12px 0 24px}
+.chips{gap:10px}
+.list{gap:12px}
+.lbl{margin:28px 0 12px}
+.add{margin-top:20px}
+.who{margin:0 0 8px}
+.scale{margin:56px 0 14px}
+.sbi{margin:0 0 16px}
+.ex{margin-top:16px}
+.check{margin-top:16px}
+.err{margin-top:14px}
+.foot{padding:16px 0 calc(18px + env(safe-area-inset-bottom,0px))}
+.rhead{padding:28px 0 18px}
+.banner{margin:0 0 24px;padding:12px 16px}
+.sec{padding:44px 0 4px}
+.sec h3{margin:0 0 18px}
+.sec h4{margin:0 0 6px}
+.brow{padding:8px 0}
+.cvbars{gap:28px}
+.quotes{gap:14px}
+.q{padding:20px 22px;line-height:1.75}
+.teams{gap:16px}
+.tbox{padding:18px}
+.mlist{gap:8px}
+.lock h1{margin:8px 0 10px}
 </style>
 <script>
 const TEAMS=[
